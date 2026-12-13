@@ -66,9 +66,6 @@ nvim --headless '+silent checkhealth which-key' '+sleep 500m' '+%print' '+qa!'
 ### 必须更新 `AGENTS.md` 的触发条件
 - 变更目录结构（例如从单文件拆分为 `lua/` 模块）、插件管理方式、键位命名空间约定、验证步骤或远端同步目标时，同步更新 `AGENTS.md`。
 
-### 个人笔记同步（按需）
-- 如用户要求同步到 Notion，更新个人工作区中的 **「Neovim 配置总结」** 页面（页面锁定时先解锁再更新正文）。
-
 ## 6. 提交与推送
 
 1. 检查 `git status` 与 `git diff nvim-pack-lock.json`（确认无私有 SSH 别名或意外文件）。
