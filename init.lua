@@ -286,6 +286,25 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 -- Git signs
+local function toggle_git_blame()
+  for _, w in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    local b = vim.api.nvim_win_get_buf(w)
+    if vim.bo[b].filetype == "gitsigns-blame" then
+      vim.api.nvim_win_close(w, false)
+      return
+    end
+  end
+  require("gitsigns").blame()
+end
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("user_gitsigns_blame", { clear = true }),
+  pattern = "gitsigns-blame",
+  callback = function(ev)
+    vim.keymap.set("n", "gb", toggle_git_blame, { buffer = ev.buf, desc = "Close Git blame sidebar" })
+  end,
+})
+
 require("gitsigns").setup({
   current_line_blame_opts = {
     delay = 300,
@@ -304,7 +323,7 @@ require("gitsigns").setup({
     map("n", "<leader>hp", gs.preview_hunk, "Preview Git hunk")
     map("n", "<leader>hs", gs.stage_hunk, "Stage Git hunk")
     map("n", "<leader>hr", gs.reset_hunk, "Reset Git hunk")
-    map("n", "gb", gs.blame, "Git blame sidebar (tig-style)")
+    map("n", "gb", toggle_git_blame, "Toggle Git blame sidebar (tig-style)")
     map("n", "<leader>hB", function()
       gs.blame_line({ full = true })
     end, "Git blame line popup")

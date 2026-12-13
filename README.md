@@ -122,7 +122,7 @@ nvim --headless -c 'lua require("nvim-treesitter").install({ "go", "gomod", "gos
 | `Space + h + p` | Normal | 预览当前变更块 |
 | `Space + h + s` | Normal | 暂存当前变更块 |
 | `Space + h + r` | Normal | 回退当前变更块 |
-| `gb` | Normal | 打开左侧逐行 Blame 面板（类似 `tig blame`，面板内 `s` 看 commit、`d` 看 diff、`r`/`R` 追溯提交及父提交、`q` 关闭） |
+| `gb` | Normal | 开关左侧逐行 Blame 面板（类似 `tig blame`，再按一次 `gb` 或 `q` 关闭；面板内 `s` 看 commit、`d` 看 diff、`r`/`R` 追溯提交及父提交） |
 | `Space + h + B` | Normal | 查看当前行完整 commit Blame 浮窗 |
 | `Space + h + l` | Normal | 开关当前行行尾实时 Blame 提示 |
 
